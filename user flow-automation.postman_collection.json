@@ -1,0 +1,262 @@
+{
+  "info": {
+    "_postman_id": "157cb080-b75c-40a0-80e5-a1be9b46c710",
+    "name": "user flow-automation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59383388",
+    "_collection_link": "https://go.postman.co/collection/59383388-157cb080-b75c-40a0-80e5-a1be9b46c710?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "user creation",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "pm.environment.set(\"token\", response.token);",
+              "pm.test(\"Token is recived\",  () => {",
+              "    pm.expect(response.token).to.not.be.undefined;",
+              "    console.log(\"the token is \" + response.token)",
+              "});",
+              "",
+              "pm.test(\"Status code is 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response time is less than 1000ms\", () => {",
+              "    pm.expect(pm.response.responseTime).to.be.below(1000);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"eve.holt@reqres.in\",\r\n  \"password\": \"cityslicka\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseurl}}/api/login",
+          "host": [
+            "{{baseurl}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create user",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "pm.environment.set(\"userId\", response.id);",
+              "",
+              "pm.test(\"user is stored\", () => {",
+              "    pm.expect(response.id).to.not.be.undefined;",
+              "    console.log(\"the user id is  '\" + response.id + \"'\")",
+              "});",
+              "",
+              "pm.test(\"Status code is 201\", () => {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Response contains correct name and job\", () => {",
+              "    pm.expect(response.name).to.eql(\"morpheus\");",
+              "    pm.expect(response.job).to.eql(\"leader\");",
+              "});",
+              "",
+              "pm.test(\"Response time is within acceptable limits\", () => {",
+              "    pm.expect(pm.response.responseTime).to.be.below(1000);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "free_user_840f0a62bd8f773352996f0be0fb9b6c67d8021e09239bc6"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"morpheus\",\r\n  \"job\": \"leader\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseurl}}/api/users",
+          "host": [
+            "{{baseurl}}"
+          ],
+          "path": [
+            "api",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update user",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "pm.environment.set(\"userId\", response.id);",
+              "",
+              "pm.test(\"user is stored\", () => {",
+              "    pm.expect(response.id).to.not.be.undefined;",
+              "    console.log(\"the user id is  '\" + response.id + \"'\")",
+              "});",
+              "",
+              "pm.test(\"Status code is 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains correct name and job\", () => {",
+              "    pm.expect(response.name).to.eql(\"morpheus\");",
+              "    pm.expect(response.job).to.eql(\"QA\");",
+              "});",
+              "",
+              "pm.test(\"Response time is within acceptable limits\", () => {",
+              "    pm.expect(pm.response.responseTime).to.be.below(1000);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "free_user_840f0a62bd8f773352996f0be0fb9b6c67d8021e09239bc6"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"morpheus\",\r\n  \"job\": \"QA\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseurl}}/api/users/{{userId}}",
+          "host": [
+            "{{baseurl}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "{{userId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "del user",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "pm.environment.set(\"userId\", response.id);",
+              "",
+              "pm.test(\"user is stored\", () => {",
+              "    pm.expect(response.id).to.not.be.undefined;",
+              "    console.log(\"the user id is  '\" + response.id + \"'\")",
+              "});",
+              "",
+              "pm.test(\"Status code is 204\", () => {",
+              "    pm.response.to.have.status(204);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "free_user_840f0a62bd8f773352996f0be0fb9b6c67d8021e09239bc6"
+          }
+        ],
+        "url": {
+          "raw": "{{baseurl}}/api/users/{{userId}}",
+          "host": [
+            "{{baseurl}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "{{userId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
